@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151b"><meta name="description" content="A practical, personal guide to mastering CachyOS, Alacritty, Konsole and your Linux desktop.">
+<title>Cachy // Unlocked</title><link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#home"><span class="brand-symbol">❯_</span><span>CACHY<span class="brand-accent">//</span><br>UNLOCKED</span></a>
+  <div class="sidebar-main"><div class="nav-heading">WORKSPACE</div><nav id="nav" aria-label="Main navigation"></nav>
+  <div class="nav-heading secondary">YOUR SETUP</div><nav><button data-view="setup" class="nav-button"><span>⚙</span> Setup profile</button><button data-view="progress" class="nav-button"><span>◴</span> Your progress</button></nav></div>
+  <div class="sidebar-footer"><div class="tiny">BUILT FOR YOUR MACHINE</div><div>Made for you <span class="heart">♥</span></div><div class="tiny">Unofficial CachyOS handbook</div></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><button class="menu-button" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><div class="crumb"><span class="status-dot"></span><span>CACHYOS</span><span class="slash">/</span><strong id="crumb">Overview</strong></div><button class="search-trigger" id="search-trigger"><span>⌕</span><span>Search anything</span><kbd>Ctrl K</kbd></button><button class="icon-button" id="profile-button" aria-label="Setup profile">⚙</button></header>
+<main id="main" tabindex="-1"></main>
+<footer class="footer"><span>For curious Linux users. Not affiliated with CachyOS.</span><a href="https://wiki.cachyos.org/" target="_blank" rel="noopener">Official wiki ↗</a></footer>
+</div>
+</div>
+<dialog id="detail" aria-label="Guide details"></dialog>
+<dialog id="search-dialog" aria-label="Search the handbook"></dialog>
+<div role="status" class="toast" id="toast"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
