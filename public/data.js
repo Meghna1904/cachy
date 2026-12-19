@@ -1,8 +1,8 @@
 export const categories=[
- ['essentials','CachyOS essentials','◈','Know your system and keep it healthy.'],
+ ['desktop','Desktop ricing','◫','Build your own Plasma or Hyprland setup with panels, colours and window rules.'],
+ ['terminal','Terminal lab','❯_','Build a coordinated terminal with Alacritty, Konsole, Starship and tmux.'],
  ['shortcuts','Keyboard shortcuts','⌨','Work faster without touching the mouse.'],
- ['terminal','Terminal lab','❯_','Make Alacritty and Konsole your own.'],
- ['desktop','Desktop ricing','◫','Themes, layouts and a better desktop.'],
+ ['essentials','CachyOS essentials','◈','Know your system and keep it healthy.'],
  ['tools','Toolbox','⛭','Discover useful terminal applications.'],
  ['workflow','Productivity','↗','Build a smoother daily workflow.'],
  ['gaming','Gaming & performance','◉','Measure first, tweak second.'],
@@ -48,6 +48,137 @@ add('hypr-bind','desktop','Inspect Hyprland keybindings','Intermediate',5,'Learn
 add('hypr-visual','desktop','Explore Hyprland decoration','Intermediate',8,'Plan borders, rounded corners and blur without blindly replacing dotfiles.',['If using Hyprland, back up the active configuration and any sourced files.','Read the decoration and animations docs for your installed release. Change one option, then check for errors.'],'hyprctl version\nhyprctl configerrors','Revert the edited lines or restore the known-good config.','https://wiki.hypr.land/Configuring/Variables/','Hyprland','User config');
 add('wallpaper','desktop','Choose a coherent wallpaper','Beginner',4,'Make the desktop, terminal and panel share a visual language.',['Pick a wallpaper with enough calm space behind the desktop UI.','Use your desktop’s wallpaper controls; choose one accent colour for the rest of the interface.'],'','Choose the previous wallpaper.',wiki);
 add('theme-safety','desktop','Review dotfiles before importing','Intermediate',6,'Avoid running untrusted setup scripts.',['Read each dotfile, installer and sourced script. Check paths, dependencies and commands that execute on shell startup.','Copy one small feature at a time into a backup-backed local configuration.'],'','Restore backed-up files.',arch+'Dotfiles');
+
+add('plasma-dual-panel','desktop','Build a two-panel Plasma layout','Intermediate',15,'Put status widgets across the top and keep a small launcher at the bottom.',[
+ 'Take a screenshot of the current layout and leave the existing panel in place while building the top bar.',
+ 'Enter Edit Mode and add an empty panel. Move it to the top edge and add a Digital Clock, System Tray and spacer. Give the tray enough room when several icons are visible.',
+ 'On the bottom panel, keep the Application Launcher and Icons-Only Task Manager. Pin your usual apps, then try the fit-content length and floating appearance if available.',
+ 'Test opening apps, checking tray icons and switching virtual desktops. If you use a second monitor, confirm each panel stays on the intended display after reconnecting it.'
+],'','Remove the new top panel and restore the bottom panel settings from your screenshot.','https://userbase.kde.org/Plasma/Panels','KDE Plasma','User config');
+
+add('plasma-color-scheme','desktop','Design your own Plasma colour scheme','Intermediate',15,'Save a custom colour scheme and tune window, input and selection colours.',[
+ 'Open System Settings and search for Colors. Note your active scheme, then open a built-in scheme close to your intended look in the scheme editor.',
+ 'Change a small set of roles first: window background, window text and selection background. Use Save As to give the copy a new name and apply it from the list.',
+ 'Open Dolphin and System Settings. Check focused and unfocused text, selected rows, disabled controls and text in editable fields. Adjust pairs of foreground and background colours together.',
+ 'If you want a matching terminal, open Theme studio, choose a nearby palette and use a separate test profile or config when applying it.'
+],'','Reapply the original scheme and delete the custom copy in the scheme manager if you no longer need it.','https://docs.kde.org/stable_kf6/en/plasma-workspace/kcontrol/colors/','KDE Plasma','User config');
+
+add('plasma-window-rules','desktop','Give apps their own Plasma window rules','Advanced',15,'Make a specific application open on a chosen virtual desktop or at a fixed initial size.',[
+ 'Create and name a second virtual desktop. Open the application you want to move and leave a second, unrelated application open for comparison.',
+ 'In System Settings, search for Window Rules and add a rule. Use Detect Window Properties and select the target window. Match the detected application class and leave the title unset unless you need to distinguish windows within that app.',
+ 'Add the Virtual Desktop property and choose Apply Initially with the new desktop. Save the rule, fully close the target window, then reopen it.',
+ 'Confirm the target opens on the chosen desktop and can still be moved manually. Open the unrelated app and check its behaviour. Add size as a separate property only after the match works.'
+],'','Disable or remove the new rule and reopen the target app.','https://docs.kde.org/stable_kf6/en/kwin/kcontrol/windowspecific/kwin-rule-editor.html','KDE Plasma','User config');
+
+add('hypr-launcher-bind','desktop','Add a Hyprland terminal shortcut','Intermediate',10,'Bind a spare key to Alacritty and verify that your existing launchers still work.',[
+ 'Run hyprctl version and hyprctl binds. Confirm your session loads a Lua config and choose a key combination that is free. For a session using hyprland.conf, use the matching Hyprland wiki version and its bind syntax.',
+ 'Launch Alacritty from an existing terminal to confirm the executable works. Keep that original terminal open and back up the active Hyprland config file and any file you plan to edit.',
+ 'Add the Lua example alongside the existing binds. Substitute a free combination or your preferred terminal command as needed.',
+ 'Run hyprctl reload, then hyprctl configerrors. Test the new shortcut and your previous terminal shortcut while the backup is close at hand.'
+],'-- Hyprland Lua config\nhl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("alacritty"))','Remove the new binding or restore the edited file from its backup. Reload the configuration.','https://wiki.hypr.land/configuring/core/binds/','Hyprland','User config');
+
+add('hypr-window-rules','desktop','Float selected apps in Hyprland','Advanced',20,'Use an exact window match to float and centre a single application.',[
+ 'Confirm you are editing the active Hyprland Lua configuration. Back up the file and keep a terminal outside the app you are testing.',
+ 'Open the app you want to float. Run hyprctl clients and find its initialClass, which is used for rules applied when a window opens. Check the other open windows for the same class before choosing the match.',
+ 'Replace YourAppClass in the Lua example with the observed initialClass. For this first test, choose a class made of letters, digits, underscores or hyphens so it can be inserted directly into the pattern.',
+ 'Reload Hyprland, check hyprctl configerrors, then close and reopen the test app. Confirm it floats in the centre and a different app still tiles.'
+],`-- Hyprland Lua config
+hl.window_rule({
+  name = "float-one-app",
+  match = { class = "^YourAppClass$" },
+  float = true,
+  center = true,
+})`,'Remove the rule, reload and reopen the test app.','https://wiki.hypr.land/configuring/core/rules/window-rules/','Hyprland','User config');
+
+add('hypr-waybar','desktop','Style a Hyprland Waybar','Advanced',25,'Preview a bar with workspaces and a clock, then apply the layout and GTK CSS to your own bar.',[
+ 'Confirm Waybar is installed and you are in Hyprland. Find the config and stylesheet used by your Waybar launch command. Back them up before editing.',
+ 'In a scratch directory, save the configuration part of the example as config.jsonc and the CSS part as style.css. Keep the two parts in separate files.',
+ 'From that directory, run waybar -c ./config.jsonc -s ./style.css in a terminal. If your normal bar is already running, the preview can appear alongside it. Switch workspaces, check the clock, then stop the foreground preview with Ctrl+C.',
+ 'Merge the module placement and CSS you want into your normal files. Restart Waybar using your usual launcher or user service. Check both the active and inactive workspace colours.'
+],`{
+  "layer": "top",
+  "position": "top",
+  "modules-left": ["hyprland/workspaces"],
+  "modules-right": ["clock"],
+  "clock": { "format": "{:%H:%M}" }
+}
+
+/* style.css */
+window#waybar { background-color: #1e1e2e; color: #cdd6f4; }
+#workspaces button { color: #cdd6f4; }
+#workspaces button.active { background-color: #cba6f7; color: #1e1e2e; }
+#clock { padding: 0 12px; }`,'Stop the preview or restore the original files and restart your normal Waybar instance.','https://github.com/Alexays/Waybar/wiki/Configuration','Hyprland','User config');
+
+add('al-layered-theme','terminal','Split an Alacritty palette into its own file','Advanced',20,'Keep colours in a reusable TOML import and preserve your local font and window settings.',[
+ 'Locate and back up the active Alacritty config. Copy it to a scratch directory as alacritty-test.toml. Check existing imports and make relative paths resolve correctly from the test copy.',
+ 'Download a palette from Theme studio. In the scratch directory, save only its colour tables as palette.toml. Keep window padding, opacity and font size in the main file.',
+ 'Merge the import line below into the test file’s existing general table and list. Remove conflicting colour entries from the test file because the importing file takes precedence.',
+ 'From the scratch directory, run alacritty --config-file ./alacritty-test.toml. Confirm colours and window settings in the new window. Copy the palette next to your real config and repeat the import there once the test works.'
+],'[general]\nimport = ["./palette.toml"]','Restore your original main config from backup. Remove the new palette file if nothing else imports it.',al,'Alacritty','User config');
+
+add('al-custom-key','terminal','Add an Alacritty shortcut without replacing the defaults','Intermediate',12,'Add a keyboard shortcut for increasing font size without changing shell bindings.',[
+ 'Back up your active config and open a separate Alacritty window for testing. Check the upstream default bindings and the keyboard.bindings in your config for a free combination.',
+ 'Add the example as a new keyboard.bindings entry. If your file already defines bindings as a single array, append an equivalent object inside that array.',
+ 'Open a fresh Alacritty window if the config did not reload automatically. Try the new key combination and verify the font grows on each press.',
+ 'Try your original font controls and copy/paste. If a desktop shortcut takes precedence, choose another combination and repeat the checks.'
+],'[[keyboard.bindings]]\nkey = "F11"\nmods = "Control | Shift"\naction = "IncreaseFontSize"','Remove your added binding, reopen the test window and reset the font size.',al,'Alacritty','User config');
+
+add('kon-coding-profile','terminal','Build a reusable Konsole coding profile','Intermediate',15,'Create a separate profile with a readable font, theme and project starting directory.',[
+ 'In Settings → Manage Profiles, create a profile named Coding. Keep your existing profile as the default while testing.',
+ 'In the new profile’s general settings, set an initial directory that exists, such as your projects folder. Keep the command unchanged so your regular shell starts.',
+ 'In Appearance, choose a monospace font size you can read comfortably and a colour scheme. Try a less opaque background only after the text looks clear at full opacity.',
+ 'Open a fresh tab or window with the Coding profile. Run pwd, inspect a coloured command listing and open a second tab to confirm the starting directory behaves as expected.'
+],'','Switch back to your old profile and remove Coding from Manage Profiles if you no longer need it.',kon,'Konsole','User config');
+
+add('starship-palette','terminal','Build a compact Starship prompt','Advanced',20,'Make a prompt that shows the current folder, Git branch and command status in matching colours.',[
+ 'Confirm Starship already renders your prompt. Save the example in a test file such as ~/starship-test.toml, leaving your active config alone.',
+ 'In a fresh shell, run export STARSHIP_CONFIG="$HOME/starship-test.toml" for Bash or Zsh. In Fish, use set -gx STARSHIP_CONFIG "$HOME/starship-test.toml".',
+ 'Open an ordinary folder and then a Git repository. Check that the branch appears only in Git, long paths shorten, and the prompt arrow changes colour after the command false.',
+ 'Back up your active Starship config and merge the tested settings into it. Place format and palette before any TOML section headings. Reopen a normal shell to check the permanent version.'
+],`format = '$directory$git_branch$character'
+palette = 'mint'
+
+[palettes.mint]
+accent = '#65e6b4'
+muted = '#80baff'
+
+[directory]
+style = 'bold accent'
+truncation_length = 3
+
+[git_branch]
+format = '[$branch]($style) '
+style = 'muted'
+
+[character]
+success_symbol = '[>](bold accent)'
+error_symbol = '[>](bold red)'`,'Close the temporary shell. If you applied the settings to your active config, restore its backup and reopen the shell.','https://starship.rs/config/','Any','User config');
+
+add('tmux-custom-layout','terminal','Style tmux and inherit the current folder in splits','Advanced',20,'Give tmux a themed status bar and make new panes open in the current project folder.',[
+ 'Save the sample as ~/tmux-style-test.conf. Start a separate test server with tmux -L style-preview -f ~/tmux-style-test.conf new-session.',
+ 'Check the status bar for the session name and time. Change to a different directory in the active pane, press Ctrl+B then v, and run pwd in the new pane.',
+ 'If the split opens in the right folder, try the status colours with your terminal’s active palette. Adjust tmux colours if the clock or session name is difficult to read.',
+ 'Back up your live tmux config, check it for an existing v binding and merge the settings you want. Source your live config or start a new tmux server when it is safe to do so.'
+],`set -g status-style 'bg=#1e1e2e,fg=#cdd6f4'
+set -g status-left ' #S '
+set -g status-right ' %H:%M '
+bind v split-window -h -c "#{pane_current_path}"`,'Exit the test panes. If applied to your usual server, restore the original file and start a new server when your sessions are finished.','https://github.com/tmux/tmux/wiki/Recipes','Any','User config');
+
+add('fastfetch-custom','terminal','Design a screenshot-friendly Fastfetch card','Intermediate',10,'Choose a short list of system details and label the output for your desktop screenshots.',[
+ 'Run fastfetch --version and save the sample as a new file named fastfetch-preview.jsonc. The example leaves out title, network and disk modules.',
+ 'In that file’s directory, run fastfetch -c ./fastfetch-preview.jsonc. Check the output for any details you do not want to share.',
+ 'Reorder the modules, remove lines you do not need and try running the same command with -l none to preview it without a logo.',
+ 'If you want it as your default, find your current config with fastfetch --list-config-paths. Back up any active file and save your edited version there.'
+],`{
+  "modules": [
+    { "type": "os", "key": "OS" },
+    { "type": "wm", "key": "Desktop" },
+    { "type": "terminal", "key": "Terminal" },
+    "shell",
+    "colors"
+  ]
+}`,'Keep using the preview file explicitly or restore the previous Fastfetch config.','https://github.com/fastfetch-cli/fastfetch/wiki/Modules','Any','User config');
+
 const tools=[
  ['fastfetch','Fastfetch','fastfetch','fastfetch','A clean system information display.','https://github.com/fastfetch-cli/fastfetch'],
  ['btop','btop','btop','btop','Live CPU, memory, disks, network and processes.','https://github.com/aristocratos/btop'],

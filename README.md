@@ -1,9 +1,10 @@
 # Cachy // Unlocked
 
-An independent, unofficial CachyOS learning handbook with an emphasis on Alacritty and Konsole. It works as a static website and does not execute commands on a visitor's PC.
+An independent, unofficial handbook for customising CachyOS. It covers KDE Plasma and Hyprland desktops, Alacritty and Konsole terminals, and shell tools such as Starship and tmux. It works as a static website and does not execute commands on a visitor's PC.
 
 ## Features
 - Searchable, categorized guides with applicability, safety, undo notes and upstream documentation
+- Step-by-step customisation projects for panels, colour schemes, window rules, keybindings and terminal profiles
 - Terminal, shell and tmux shortcut reference
 - Six terminal palettes with live previews, opacity/type-size controls and downloadable Alacritty TOML snippets
 - Manual setup profile, guide completion, bookmarks and JSON progress import/export
